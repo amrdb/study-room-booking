@@ -1,8 +1,8 @@
 'use strict';
 // Before/after evidence for defect D1 (see docs/diagnosis.md).
 // Replays the OLD ui.js (without the null guard) through a Playwright route, then the current one.
-// Needs Playwright (npm install --no-save playwright) and a running server that has at least one booking
-// without an admin note. Usage: node evidence/defect_null_text.js [base_url] [password]
+// Needs Playwright (npm install --no-save playwright) and a running server with the seeded users.
+// It books one ordinary room as student2 (purpose "Exam revision", no admin note) so the screenshots show only the defect. Usage: node evidence/defect_null_text.js [base_url] [password]
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -25,9 +25,16 @@ async function run(label, body) {
   if (body) await pg.route('**/js/ui.js', (r) => r.fulfill({ body, contentType: 'text/javascript' }));
   await pg.goto(BASE);
   await pg.click('button[data-action=show-login]');
-  await pg.fill('#login-username', 'student1');
+  await pg.fill('#login-username', 'student2');
   await pg.fill('#login-password', PW);
   await pg.click('#login-form button[type=submit]');
+  await pg.waitForSelector("#account:has-text('(')");
+  // An ordinary booking with no admin note. A repeat run gets 409 (already booked), which is fine.
+  await pg.evaluate(() => fetch('/api/bookings', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ roomId: 3, date: '2027-03-11', startHour: 14, endHour: 16, attendees: 3, purpose: 'Exam revision' }),
+  }).then((r) => r.status));
+  await pg.reload();
   await pg.waitForSelector('.booking');
   const text = await pg.innerText('.booking');
   await pg.locator('#bookings-section').screenshot({ path: `${OUT}/D1_${label}.png` });
