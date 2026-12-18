@@ -1,0 +1,18 @@
+✔ SEC authentication: protected routes return 401 without a session (162.907041ms)
+✔ SEC login: wrong password and unknown user get the same 401 message (46.853856ms)
+✔ SEC login rate limit: 5 failures lock the account for a while (429), even with the right password (213.036623ms)
+✔ SEC session cookie is HttpOnly and SameSite=Strict; logout invalidates it (82.024824ms)
+✔ SEC passwords are stored as salted hashes, never plain text (0.518429ms)
+✔ SEC authorization: a student cannot read, change or delete another student's booking (9.352641ms)
+✔ SEC SQL injection strings are treated as data (8.742593ms)
+✔ SEC stored XSS: markup is stored as text and the page never uses innerHTML (9.34994ms)
+✔ SEC headers: no x-powered-by, nosniff, API responses not cached (3.995415ms)
+✔ SEC users cannot be listed and the password hash never leaves the server (2.831418ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 830.421417

@@ -1,0 +1,71 @@
+HTTP transcript of one full journey (J1, J2, J3), produced by evidence/collect_http.js on 2026-12-20 (fixed test date)
+
+### J1 list rooms
+GET /api/rooms
+=> 200
+{"rooms":[{"id":5,"name":"Project Lab","building":"Engineering","capacity":10,"features":"Projector, whiteboard"},{"id":6,"name":"Seminar Room","building":"Engineering","capacity":16,"features":"Projector, microphone"},{"id":3,"name":"Group Room 1","building":"Library","capacity":6,"features":"Whiteboard, power outlets"},{"id":4,"name":"Group Room 2","building":"Library","capacity":8,"features":"W
+
+### J1 search "projector"
+GET /api/rooms?q=projector
+=> 200
+{"rooms":[{"id":5,"name":"Project Lab","building":"Engineering","capacity":10,"features":"Projector, whiteboard"},{"id":6,"name":"Seminar Room","building":"Engineering","capacity":16,"features":"Projector, microphone"}]}
+
+### login as student1
+POST /api/auth/login
+=> 200
+{"user":{"id":2,"username":"student1","fullName":"Student One","role":"student"}}
+
+### login as admin
+POST /api/auth/login
+=> 200
+{"user":{"id":1,"username":"admin","fullName":"Library Admin","role":"admin"}}
+
+### J1 availability before booking
+GET /api/rooms/3/availability?date=2026-12-22
+=> 200
+{"roomId":3,"date":"2026-12-22","openHour":8,"closeHour":20,"slots":[]}
+
+### J2 create booking
+POST /api/bookings
+=> 201  Location: /api/bookings/1
+{"booking":{"id":1,"roomId":3,"roomName":"Group Room 1","userId":2,"username":"student1","date":"2026-12-22","startHour":10,"endHour":12,"attendees":4,"purpose":"Study group","status":"pending","adminNote":"","createdAt":"2026-12-18 20:13:00"}}
+
+### J1 availability after booking
+GET /api/rooms/3/availability?date=2026-12-22
+=> 200
+{"roomId":3,"date":"2026-12-22","openHour":8,"closeHour":20,"slots":[{"startHour":10,"endHour":12,"status":"pending"}]}
+
+### J2 overlapping booking is refused
+POST /api/bookings
+=> 409
+{"error":"That room is already booked from 10:00 to 12:00."}
+
+### J3 student tries to approve own booking
+PATCH /api/bookings/1
+=> 403
+{"error":"Only an admin can approve or reject."}
+
+### J3 admin approves
+PATCH /api/bookings/1
+=> 200
+{"booking":{"id":1,"roomId":3,"roomName":"Group Room 1","userId":2,"username":"student1","date":"2026-12-22","startHour":10,"endHour":12,"attendees":4,"purpose":"Study group","status":"approved","adminNote":"","createdAt":"2026-12-18 20:13:00"}}
+
+### J3 admin approves again (invalid transition)
+PATCH /api/bookings/1
+=> 409
+{"error":"Only pending bookings can be approved. This one is approved."}
+
+### J3 student cancels
+PATCH /api/bookings/1
+=> 200
+{"booking":{"id":1,"roomId":3,"roomName":"Group Room 1","userId":2,"username":"student1","date":"2026-12-22","startHour":10,"endHour":12,"attendees":4,"purpose":"Study group","status":"cancelled","adminNote":"","createdAt":"2026-12-18 20:13:00"}}
+
+### J3 delete finished record
+DELETE /api/bookings/1
+=> 204
+
+
+### no session
+GET /api/bookings
+=> 401
+{"error":"Please log in."}

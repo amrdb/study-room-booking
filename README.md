@@ -61,7 +61,7 @@ server/   app.js (routes) · rules.js (pure business rules) · db.js (schema, se
 public/   index.html · css/styles.css · js/{api,state,ui,main}.js
 test/     rules, API, security and persistence tests (node:test)
 docs/     scope, API contract, security, diagnosis cases
-evidence/ test output, browser check script + screenshots, defect before/after
+evidence/ UI, HTTP, validation, quality and security evidence, defect before/after
 ```
 
 ## Tests and evidence
@@ -73,7 +73,7 @@ SEED_PASSWORD=x npm start   # on a fresh database, in another terminal
 python3 evidence/ui_check.py http://localhost:3000 x
 ```
 
-Evidence is stored in `evidence/` (`test-results.txt`, `ui/` screenshots + `ui_results.json`, `defects/`). Screenshots alone are not the evidence: each claim is backed by a test that checks the stored data.
+Evidence is stored in `evidence/` in folders `ui/`, `http/`, `validation/`, `quality/`, `security/` and `defects/` (index: `evidence/README.md`). Screenshots alone are not the evidence: each claim is backed by a test that checks the stored data.
 
 ## Known limitations
 

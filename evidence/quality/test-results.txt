@@ -1,0 +1,37 @@
+✔ J1 rooms list, search and capacity filter (177.234081ms)
+✔ J1 negative: bad capacity and bad availability parameters give 400/404 (14.884526ms)
+✔ J2 create booking: 201, Location header, and the row really is stored (6.977712ms)
+✔ J2 availability shows the taken hours but no personal data (4.906082ms)
+✔ J2 validation (server side): each bad input is rejected with 400 and nothing is stored (43.610911ms)
+✔ J2 malformed JSON, wrong content type and oversized body are controlled errors (7.218812ms)
+✔ BUSINESS RULE: overlapping booking is refused with 409 and not stored; back-to-back is allowed (9.915347ms)
+✔ BUSINESS RULE: capacity, duration, hours and past dates give 422 (10.348221ms)
+✔ BUSINESS RULE: a student may hold at most 3 active bookings (8.724744ms)
+✔ J3 admin approves; stored status changes; student cannot approve their own booking (10.116358ms)
+✔ J3 rejecting needs a reason; the reason is stored (5.77717ms)
+✔ J3 invalid transitions: re-approving, reviving a rejected booking, unknown status (17.973808ms)
+✔ J3 owner cancels; a cancelled slot becomes free again; delete only after cancel (17.244577ms)
+✔ J3 cancel then rebook the same slot succeeds (state really freed) (2.839944ms)
+✔ PERSISTENCE: a booking and its approval survive a full server restart (325.985844ms)
+✔ overlaps: touching intervals do not overlap, crossing ones do (0.808776ms)
+✔ isDateString rejects impossible dates (0.448604ms)
+✔ checkBookingRules: duration, opening hours, capacity, past date (0.803396ms)
+✔ checkTransition: who may move a booking where (0.251618ms)
+✔ SEC authentication: protected routes return 401 without a session (157.206632ms)
+✔ SEC login: wrong password and unknown user get the same 401 message (44.194303ms)
+✔ SEC login rate limit: 5 failures lock the account for a while (429), even with the right password (214.597336ms)
+✔ SEC session cookie is HttpOnly and SameSite=Strict; logout invalidates it (81.700129ms)
+✔ SEC passwords are stored as salted hashes, never plain text (0.566123ms)
+✔ SEC authorization: a student cannot read, change or delete another student's booking (10.088678ms)
+✔ SEC SQL injection strings are treated as data (5.440837ms)
+✔ SEC stored XSS: markup is stored as text and the page never uses innerHTML (8.083921ms)
+✔ SEC headers: no x-powered-by, nosniff, API responses not cached (4.242874ms)
+✔ SEC users cannot be listed and the password hash never leaves the server (4.909807ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1970.039062

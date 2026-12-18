@@ -1,0 +1,26 @@
+Validation matrix: every bad input is refused by the SERVER with a controlled status (400 malformed, 422 rule broken, 409 conflict).
+Produced by evidence/collect_http.js. Stored data is checked separately in test/api.test.js.
+
+PASS  expected 201  got 201  valid input (control)  ->  (created)
+PASS  expected 400  got 400  date not a real date  ->  Please fix the highlighted fields. {"date":"Date must be a valid YYYY-MM-DD value."}
+PASS  expected 400  got 400  date wrong format  ->  Please fix the highlighted fields. {"date":"Date must be a valid YYYY-MM-DD value."}
+PASS  expected 400  got 400  start hour not a number  ->  Please fix the highlighted fields. {"startHour":"Start time must be a whole hour."}
+PASS  expected 400  got 400  end hour not whole  ->  Please fix the highlighted fields. {"endHour":"End time must be a whole hour."}
+PASS  expected 400  got 400  attendees zero  ->  Please fix the highlighted fields. {"attendees":"Attendees must be a whole number of at least 1."}
+PASS  expected 400  got 400  attendees text  ->  Please fix the highlighted fields. {"attendees":"Attendees must be a whole number of at least 1."}
+PASS  expected 400  got 400  purpose empty  ->  Please fix the highlighted fields. {"purpose":"Purpose must be 3 to 200 characters."}
+PASS  expected 400  got 400  purpose too long (201)  ->  Please fix the highlighted fields. {"purpose":"Purpose must be 3 to 200 characters."}
+PASS  expected 400  got 400  room id not a number  ->  Please fix the highlighted fields. {"roomId":"Choose a room."}
+PASS  expected 404  got 404  room does not exist  ->  Room not found.
+PASS  expected 422  got 422  more people than capacity (room 1 holds 2)  ->  This booking breaks a room rule. {"attendees":"This room holds at most 2 people."}
+PASS  expected 422  got 422  4 hours long  ->  This booking breaks a room rule. {"endHour":"A booking can last at most 3 hours."}
+PASS  expected 422  got 422  before opening (07:00)  ->  This booking breaks a room rule. {"startHour":"Rooms are open 8:00 to 20:00."}
+PASS  expected 422  got 422  after closing (21:00)  ->  This booking breaks a room rule. {"startHour":"Rooms are open 8:00 to 20:00."}
+PASS  expected 422  got 422  end before start  ->  This booking breaks a room rule. {"endHour":"End time must be after start time."}
+PASS  expected 422  got 422  date in the past  ->  This booking breaks a room rule. {"date":"Bookings cannot be made in the past."}
+PASS  expected 409  got 409  overlaps the control booking  ->  That room is already booked from 10:00 to 12:00.
+PASS  expected 201  got 201  back-to-back is allowed  ->  (created)
+PASS  expected 400  got 400  malformed JSON
+PASS  expected 415  got 415  form-encoded body (CSRF defence)
+PASS  expected 413  got 413  body larger than 10 kb
+PASS  expected 422  got 422  reject without a reason
