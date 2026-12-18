@@ -68,9 +68,9 @@ evidence/ UI, HTTP, validation, quality and security evidence, defect before/aft
 
 ```bash
 npm test                                           # unit + API + security + restart persistence
-# browser journeys, accessibility and responsive checks (needs: pip install playwright, Chrome or Chromium)
-SEED_PASSWORD=x npm start   # on a fresh database, in another terminal
-python3 evidence/ui_check.py http://localhost:3000 x
+# browser journeys, accessibility and responsive checks (needs: npm install --no-save playwright, and Chrome or Chromium)
+SEED_PASSWORD=<password> npm start   # on a fresh database, in another terminal
+node evidence/ui_check.js http://localhost:3000 <password>
 ```
 
 Evidence is stored in `evidence/` in folders `ui/`, `http/`, `validation/`, `quality/`, `security/` and `defects/` (index: `evidence/README.md`). Screenshots alone are not the evidence: each claim is backed by a test that checks the stored data.

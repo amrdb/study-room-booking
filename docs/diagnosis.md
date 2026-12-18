@@ -8,7 +8,7 @@
 **Investigation.** `GET /api/bookings` returns `"adminNote": ""` and the card builder passes `null` as a child when there is no note. The helper `el()` calls `node.append(child)`, and `append(null)` inserts the text "null". So hypothesis (b).
 **Root cause.** `public/js/ui.js`, function `el`: children that are `null` were not skipped.
 **Fix.** `for (const c of children) if (c != null) node.append(c);`
-**After evidence.** `evidence/defects/D1_after.png`; `python3 evidence/defect_null_text.py` replays the old and new `ui.js` and checks the word is gone.
+**After evidence.** `evidence/defects/D1_after.png`; `node evidence/defect_null_text.js` replays the old and new `ui.js` and checks the word is gone.
 
 ## D2: insufficient-evidence case (M4)
 
