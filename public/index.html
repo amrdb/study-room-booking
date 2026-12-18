@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Room Booking</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <h1>Study Room Booking</h1>
+    <div class="account" id="account" aria-live="polite"></div>
+  </header>
+
+  <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+
+  <main id="main" class="layout">
+    <section id="login-section" class="card" aria-labelledby="login-title" hidden>
+      <h2 id="login-title">Log in</h2>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input id="login-username" name="username" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button type="submit">Log in</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="rooms-title">
+      <h2 id="rooms-title">1. Find a room</h2>
+      <form id="room-filter" class="filter-row" role="search">
+        <div class="field">
+          <label for="room-q">Search by name, building or feature</label>
+          <input id="room-q" name="q" type="search" placeholder="e.g. whiteboard">
+        </div>
+        <div class="field">
+          <label for="room-capacity">Minimum capacity</label>
+          <input id="room-capacity" name="minCapacity" type="number" min="1" max="50" inputmode="numeric">
+        </div>
+        <button type="submit">Search</button>
+      </form>
+      <p id="room-count" class="muted" aria-live="polite"></p>
+      <ul id="room-list" class="room-grid"></ul>
+    </section>
+
+    <section id="book-section" class="card" aria-labelledby="book-title">
+      <h2 id="book-title">2. Book a room</h2>
+      <p id="book-login-hint" class="muted" hidden>Log in to make a booking.</p>
+      <form id="book-form" novalidate>
+        <div class="field">
+          <label for="book-room">Room</label>
+          <select id="book-room" name="roomId" required></select>
+          <p class="error" id="err-roomId" hidden></p>
+        </div>
+        <div class="field">
+          <label for="book-date">Date</label>
+          <input id="book-date" name="date" type="date" required>
+          <p class="error" id="err-date" hidden></p>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="book-start">Start</label>
+            <select id="book-start" name="startHour" required></select>
+            <p class="error" id="err-startHour" hidden></p>
+          </div>
+          <div class="field">
+            <label for="book-end">End</label>
+            <select id="book-end" name="endHour" required></select>
+            <p class="error" id="err-endHour" hidden></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="book-attendees">Number of people</label>
+          <input id="book-attendees" name="attendees" type="number" min="1" value="1" inputmode="numeric" required>
+          <p class="error" id="err-attendees" hidden></p>
+        </div>
+        <div class="field">
+          <label for="book-purpose">Purpose</label>
+          <input id="book-purpose" name="purpose" maxlength="200" required>
+          <p class="error" id="err-purpose" hidden></p>
+        </div>
+        <button type="submit">Request booking</button>
+      </form>
+      <h3>Availability</h3>
+      <div id="availability" class="availability" aria-live="polite"></div>
+    </section>
+
+    <section id="bookings-section" class="card wide" aria-labelledby="bookings-title" hidden>
+      <h2 id="bookings-title">3. Bookings</h2>
+      <div class="filter-row">
+        <div class="field">
+          <label for="booking-status">Show</label>
+          <select id="booking-status">
+            <option value="">All statuses</option>
+            <option value="pending">Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="cancelled">Cancelled</option>
+          </select>
+        </div>
+        <p id="booking-summary" class="muted" aria-live="polite"></p>
+      </div>
+      <ul id="booking-list" class="booking-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">CSE362c / CSE5531 course project</footer>
+</body>
+</html>
