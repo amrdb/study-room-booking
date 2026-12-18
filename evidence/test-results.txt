@@ -1,0 +1,188 @@
+
+> study-room-booking@1.0.0 test
+> node --test test/*.test.js
+
+TAP version 13
+# Subtest: J1 rooms list, search and capacity filter
+ok 1 - J1 rooms list, search and capacity filter
+  ---
+  duration_ms: 168.07342
+  type: 'test'
+  ...
+# Subtest: J1 negative: bad capacity and bad availability parameters give 400/404
+ok 2 - J1 negative: bad capacity and bad availability parameters give 400/404
+  ---
+  duration_ms: 11.194226
+  type: 'test'
+  ...
+# Subtest: J2 create booking: 201, Location header, and the row really is stored
+ok 3 - J2 create booking: 201, Location header, and the row really is stored
+  ---
+  duration_ms: 4.745124
+  type: 'test'
+  ...
+# Subtest: J2 availability shows the taken hours but no personal data
+ok 4 - J2 availability shows the taken hours but no personal data
+  ---
+  duration_ms: 2.241143
+  type: 'test'
+  ...
+# Subtest: J2 validation (server side): each bad input is rejected with 400 and nothing is stored
+ok 5 - J2 validation (server side): each bad input is rejected with 400 and nothing is stored
+  ---
+  duration_ms: 24.396651
+  type: 'test'
+  ...
+# Subtest: J2 malformed JSON, wrong content type and oversized body are controlled errors
+ok 6 - J2 malformed JSON, wrong content type and oversized body are controlled errors
+  ---
+  duration_ms: 14.858511
+  type: 'test'
+  ...
+# Subtest: BUSINESS RULE: overlapping booking is refused with 409 and not stored; back-to-back is allowed
+ok 7 - BUSINESS RULE: overlapping booking is refused with 409 and not stored; back-to-back is allowed
+  ---
+  duration_ms: 6.092249
+  type: 'test'
+  ...
+# Subtest: BUSINESS RULE: capacity, duration, hours and past dates give 422
+ok 8 - BUSINESS RULE: capacity, duration, hours and past dates give 422
+  ---
+  duration_ms: 11.700326
+  type: 'test'
+  ...
+# Subtest: BUSINESS RULE: a student may hold at most 3 active bookings
+ok 9 - BUSINESS RULE: a student may hold at most 3 active bookings
+  ---
+  duration_ms: 7.261815
+  type: 'test'
+  ...
+# Subtest: J3 admin approves; stored status changes; student cannot approve their own booking
+ok 10 - J3 admin approves; stored status changes; student cannot approve their own booking
+  ---
+  duration_ms: 5.797716
+  type: 'test'
+  ...
+# Subtest: J3 rejecting needs a reason; the reason is stored
+ok 11 - J3 rejecting needs a reason; the reason is stored
+  ---
+  duration_ms: 10.054155
+  type: 'test'
+  ...
+# Subtest: J3 invalid transitions: re-approving, reviving a rejected booking, unknown status
+ok 12 - J3 invalid transitions: re-approving, reviving a rejected booking, unknown status
+  ---
+  duration_ms: 11.823031
+  type: 'test'
+  ...
+# Subtest: J3 owner cancels; a cancelled slot becomes free again; delete only after cancel
+ok 13 - J3 owner cancels; a cancelled slot becomes free again; delete only after cancel
+  ---
+  duration_ms: 8.021187
+  type: 'test'
+  ...
+# Subtest: J3 cancel then rebook the same slot succeeds (state really freed)
+ok 14 - J3 cancel then rebook the same slot succeeds (state really freed)
+  ---
+  duration_ms: 2.922496
+  type: 'test'
+  ...
+# Subtest: PERSISTENCE: a booking and its approval survive a full server restart
+ok 15 - PERSISTENCE: a booking and its approval survive a full server restart
+  ---
+  duration_ms: 352.13172
+  type: 'test'
+  ...
+# Subtest: overlaps: touching intervals do not overlap, crossing ones do
+ok 16 - overlaps: touching intervals do not overlap, crossing ones do
+  ---
+  duration_ms: 0.975703
+  type: 'test'
+  ...
+# Subtest: isDateString rejects impossible dates
+ok 17 - isDateString rejects impossible dates
+  ---
+  duration_ms: 0.49006
+  type: 'test'
+  ...
+# Subtest: checkBookingRules: duration, opening hours, capacity, past date
+ok 18 - checkBookingRules: duration, opening hours, capacity, past date
+  ---
+  duration_ms: 1.639527
+  type: 'test'
+  ...
+# Subtest: checkTransition: who may move a booking where
+ok 19 - checkTransition: who may move a booking where
+  ---
+  duration_ms: 0.252812
+  type: 'test'
+  ...
+# Subtest: SEC authentication: protected routes return 401 without a session
+ok 20 - SEC authentication: protected routes return 401 without a session
+  ---
+  duration_ms: 165.917275
+  type: 'test'
+  ...
+# Subtest: SEC login: wrong password and unknown user get the same 401 message
+ok 21 - SEC login: wrong password and unknown user get the same 401 message
+  ---
+  duration_ms: 46.573917
+  type: 'test'
+  ...
+# Subtest: SEC login rate limit: 5 failures lock the account for a while (429), even with the right password
+ok 22 - SEC login rate limit: 5 failures lock the account for a while (429), even with the right password
+  ---
+  duration_ms: 212.608214
+  type: 'test'
+  ...
+# Subtest: SEC session cookie is HttpOnly and SameSite=Strict; logout invalidates it
+ok 23 - SEC session cookie is HttpOnly and SameSite=Strict; logout invalidates it
+  ---
+  duration_ms: 82.820532
+  type: 'test'
+  ...
+# Subtest: SEC passwords are stored as salted hashes, never plain text
+ok 24 - SEC passwords are stored as salted hashes, never plain text
+  ---
+  duration_ms: 0.501778
+  type: 'test'
+  ...
+# Subtest: SEC authorization: a student cannot read, change or delete another student's booking
+ok 25 - SEC authorization: a student cannot read, change or delete another student's booking
+  ---
+  duration_ms: 11.473272
+  type: 'test'
+  ...
+# Subtest: SEC SQL injection strings are treated as data
+ok 26 - SEC SQL injection strings are treated as data
+  ---
+  duration_ms: 5.477451
+  type: 'test'
+  ...
+# Subtest: SEC stored XSS: markup is stored as text and the page never uses innerHTML
+ok 27 - SEC stored XSS: markup is stored as text and the page never uses innerHTML
+  ---
+  duration_ms: 8.291106
+  type: 'test'
+  ...
+# Subtest: SEC headers: no x-powered-by, nosniff, API responses not cached
+ok 28 - SEC headers: no x-powered-by, nosniff, API responses not cached
+  ---
+  duration_ms: 3.323885
+  type: 'test'
+  ...
+# Subtest: SEC users cannot be listed and the password hash never leaves the server
+ok 29 - SEC users cannot be listed and the password hash never leaves the server
+  ---
+  duration_ms: 3.882486
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1926.21429

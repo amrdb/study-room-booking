@@ -1,0 +1,122 @@
+[
+  {
+    "check": "J1 six rooms listed",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J1 search 'whiteboard' filters rooms",
+    "pass": true,
+    "info": "3 rooms found."
+  },
+  {
+    "check": "J1 capacity filter narrows further",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J1 booking form hidden when logged out",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J2 availability grid shows 12 open hours",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J2 invalid form shows field error + aria-invalid",
+    "pass": true,
+    "info": "Purpose must be 3 to 200 characters."
+  },
+  {
+    "check": "J2 booking appears in list as pending",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J2 XSS payload shown as text, not executed",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J2 availability now shows 10:00 and 11:00 taken",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J2 overlapping booking refused with message",
+    "pass": true,
+    "info": "That room is already booked from 10:00 to 12:00."
+  },
+  {
+    "check": "J3 admin sees student's booking with username",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J3 reject without reason is refused",
+    "pass": true,
+    "info": "A reason (at least 3 characters) is required to reject a booking."
+  },
+  {
+    "check": "J3 approve updates badge",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "J3 student sees approved status after reload (server state)",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "A11y first Tab lands on skip link",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "A11y skip link moves to main",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "A11y every input/select has a label",
+    "pass": true,
+    "info": "[]"
+  },
+  {
+    "check": "A11y page has lang, one h1, landmarks",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "A11y visible focus outline on buttons",
+    "pass": true,
+    "info": "solid 3px"
+  },
+  {
+    "check": "Responsive no horizontal scroll at 360px",
+    "pass": true,
+    "info": "overflow=0"
+  },
+  {
+    "check": "Responsive no horizontal scroll at 768px",
+    "pass": true,
+    "info": "overflow=0"
+  },
+  {
+    "check": "Responsive no horizontal scroll at 1200px",
+    "pass": true,
+    "info": "overflow=0"
+  },
+  {
+    "check": "Responsive logged-in view has no overflow at 360px",
+    "pass": true,
+    "info": ""
+  },
+  {
+    "check": "No unexpected console errors (404/500/JS exceptions)",
+    "pass": true,
+    "info": ""
+  }
+]
