@@ -23,7 +23,7 @@ Full trace of J2: form submit event → state → `fetch` → Express route → 
 
 ## Prerequisites
 
-- Node.js 18 or newer (tested with Node 22) and npm
+- Node.js 22 or newer (tested with Node 22) and npm
 - Nothing else: SQLite is embedded (`better-sqlite3`)
 
 ## Setup and run
